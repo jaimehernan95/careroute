@@ -58,12 +58,16 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const postalCode = String(body.postalCode || 'M5V 2T6').trim();
-    const demographic = String(body.demographic || 'Students & Young Adults').trim();
-    const timeWindow = String(body.timeWindow || 'After-Hours (6 PM – 11 PM)').trim();
+    const postalCode = String(body.postalCode || 'M5V 2T6').trim().slice(0, 12);
+    const demographic = String(body.demographic || 'Students & Young Adults').trim().slice(0, 80);
+    const timeWindow = String(body.timeWindow || 'After-Hours (6 PM – 11 PM)').trim().slice(0, 80);
     const needDescription = String(
       body.needDescription || 'Fever, sore throat, minor sprain'
-    ).trim();
+    ).trim().slice(0, 500);
+
+    if (!postalCode || !needDescription) {
+      return NextResponse.json({ error: 'Postal code and need description are required.' }, { status: 400 });
+    }
 
     const trace = await runMultiAgentPipeline({
       postalCode,
