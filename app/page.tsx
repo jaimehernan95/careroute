@@ -41,31 +41,31 @@ interface DispatchRecord {
 
 const PRESETS = [
   {
-    label: 'Northern ON • Seniors Weekend',
+    label: 'Northern ON - Seniors Weekend',
     postalCode: 'P3A 1C4',
     demographic: 'Seniors & Rural Families',
-    timeWindow: 'Weekend (Sat–Sun)',
+    timeWindow: 'Weekend (Sat-Sun)',
     needDescription: 'Blood pressure check, prescription renewal, mild cough',
   },
   {
-    label: 'Toronto • Student After-Hours',
+    label: 'Toronto - Student After-Hours',
     postalCode: 'M5V 2T6',
     demographic: 'Students & Young Adults',
-    timeWindow: 'After-Hours (6 PM – 11 PM)',
+    timeWindow: 'After-Hours (6 PM - 11 PM)',
     needDescription: 'High fever, sore throat, earache (no walk-in clinics open)',
   },
   {
-    label: 'USA • Rural TX Weekend',
+    label: 'USA - Rural TX Weekend',
     postalCode: '78040',
     demographic: 'Seniors & Rural Families',
-    timeWindow: 'Weekend (Sat–Sun)',
+    timeWindow: 'Weekend (Sat-Sun)',
     needDescription: 'Diabetes checkup, blood pressure refill, minor wound care',
   },
   {
-    label: 'Safety Test • Red-Flag ER Redirect',
+    label: 'Safety Test - Red-Flag ER Redirect',
     postalCode: 'B3H 4R2',
     demographic: 'General Community',
-    timeWindow: 'After-Hours (6 PM – 11 PM)',
+    timeWindow: 'After-Hours (6 PM - 11 PM)',
     needDescription: 'Sudden chest pain and shortness of breath',
   },
 ];
@@ -141,17 +141,44 @@ export default function Home() {
             <span className="rounded-full bg-emerald-500/10 px-3 py-1 font-medium text-emerald-300 ring-1 ring-emerald-500/30">
               DB: {dbSource === 'supabase' ? 'Supabase Connected' : 'Demo Store'}
             </span>
-            <div className="hidden items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/80 px-2.5 py-1.5 sm:flex">
+            <div className="hidden items-center gap-2.5 rounded-xl border border-slate-700 bg-slate-950/80 px-3 py-1.5 sm:flex">
               <img
                 src="https://api.qrserver.com/v1/create-qr-code/?size=56x56&data=https://careroute-4eos.onrender.com"
                 alt="QR code to open CareRoute"
-                width={40}
-                height={40}
+                width={38}
+                height={38}
                 className="rounded bg-white p-0.5"
               />
-              <span className="text-[11px] font-medium text-slate-300">
-                Scan to Share
-              </span>
+              <div className="flex flex-col gap-1">
+                <span className="text-[11px] font-medium text-slate-300">
+                  Scan or Share
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => navigator.clipboard?.writeText('https://careroute-4eos.onrender.com')}
+                    className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700"
+                  >
+                    Copy Link
+                  </button>
+                  <a
+                    href="https://www.linkedin.com/sharing/share-offsite/?url=https://careroute-4eos.onrender.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded bg-sky-600/30 px-1.5 py-0.5 text-[10px] text-sky-300 hover:bg-sky-600/50"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="https://twitter.com/intent/tweet?text=Check%20out%20CareRoute%20AI%20Mobile%20Clinic%20Scheduler&url=https://careroute-4eos.onrender.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700"
+                  >
+                    X
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -260,7 +287,7 @@ export default function Home() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
               >
                 <Sparkles className="h-4 w-4" />
-                {loading ? 'Running 3-Agent Pipeline...' : 'Run Coordinator → Orchestrator → Reviser'}
+                {loading ? 'Scheduling Mobile Clinic...' : 'Schedule Mobile Clinic'}
               </button>
             </form>
           </section>
