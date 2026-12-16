@@ -52,9 +52,11 @@ const RED_FLAG_KEYWORDS = [
 ];
 
 function normalizePostalCode(raw: string): string {
-  const clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-  if (clean.length === 6) return `${clean.slice(0, 3)} ${clean.slice(3)}`;
-  return clean || 'M5V 2T6';
+  const clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (/^\d{5}$/.test(clean)) return clean; // US ZIP code
+  const ca = clean.slice(0, 6);
+  if (ca.length === 6) return `${ca.slice(0, 3)} ${ca.slice(3)}`;
+  return ca || 'M5V 2T6';
 }
 
 async function callGemini(prompt: string): Promise<string | null> {

@@ -55,6 +55,13 @@ const PRESETS = [
     needDescription: 'High fever, sore throat, earache (no walk-in clinics open)',
   },
   {
+    label: 'USA • Rural TX Weekend',
+    postalCode: '78040',
+    demographic: 'Seniors & Rural Families',
+    timeWindow: 'Weekend (Sat–Sun)',
+    needDescription: 'Diabetes checkup, blood pressure refill, minor wound care',
+  },
+  {
     label: 'Safety Test • Red-Flag ER Redirect',
     postalCode: 'B3H 4R2',
     demographic: 'General Community',
@@ -130,10 +137,22 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex items-center gap-3 text-xs">
             <span className="rounded-full bg-emerald-500/10 px-3 py-1 font-medium text-emerald-300 ring-1 ring-emerald-500/30">
               DB: {dbSource === 'supabase' ? 'Supabase Connected' : 'Demo Store'}
             </span>
+            <div className="hidden items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/80 px-2.5 py-1.5 sm:flex">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=56x56&data=https://careroute-4eos.onrender.com"
+                alt="QR code to open CareRoute"
+                width={40}
+                height={40}
+                className="rounded bg-white p-0.5"
+              />
+              <span className="text-[11px] font-medium text-slate-300">
+                Scan to Share
+              </span>
+            </div>
           </div>
         </div>
       </header>
