@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareRoute
 
-## Getting Started
+CareRoute is a mobile clinic scheduling demo. A person enters a postal code, demographic, time window, and care need. The app returns a clinic slot, a priority score, and a safety decision.
 
-First, run the development server:
+Live demo: https://careroute-4eos.onrender.com
 
-```bash
+This is a hackathon project. It is not a clinical system.
+
+## What it does
+
+- Maps a Canadian postal code or US ZIP code to a region
+- Scores clinic need from region, time window, and demographic
+- Runs three steps: coordinator, orchestrator, and reviser
+- Blocks emergency symptoms such as chest pain, stroke, or severe bleeding and redirects the person to emergency care
+- Saves requests in Supabase when keys are set, or keeps them in memory for the demo
+- Uses Gemini when GEMINI_API_KEY is set, and falls back to built-in rules when it is not
+
+## Run locally
+
+```sh
+git clone https://github.com/jaimehernan95/careroute.git
+cd careroute
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Optional environment variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- GEMINI_API_KEY
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-## Learn More
+If you use Supabase, run supabase-schema.sql in the SQL editor first.
 
-To learn more about Next.js, take a look at the following resources:
+## Safety test
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use the preset Safety Test. The need text includes chest pain and shortness of breath. CareRoute should redirect to emergency care and skip mobile clinic scheduling.
